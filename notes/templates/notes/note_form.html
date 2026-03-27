@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if mode == "edit" %}Edit Note{% else %}New Note{% endif %}
+{% endblock %}
+
+{% block content %}
+<h1>{% if mode == "edit" %}Edit Note{% else %}Create Note{% endif %}</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>
+
+<p><a href="{% url 'notes:note_list' %}">Back to Notes</a></p>
+{% endblock %}
+

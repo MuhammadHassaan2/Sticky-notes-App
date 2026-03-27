@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}My Notes{% endblock %}
+
+{% block content %}
+<h1>My Notes</h1>
+<p><a href="{% url 'notes:note_create' %}">Create New Note</a></p>
+
+{% for note in notes %}
+  <div style="background-color: {{ note.color }}; padding: 10px; margin: 10px 0;">
+    <h3>{{ note.title }}</h3>
+    <p>{{ note.content }}</p>
+    <small>Created: {{ note.created_at }} | Updated: {{ note.updated_at }}</small><br>
+    <a href="{% url 'notes:note_edit' note.id %}">Edit</a> |
+    <a href="{% url 'notes:note_delete' note.id %}">Delete</a>
+  </div>
+{% empty %}
+  <p>No notes yet.</p>
+{% endfor %}
+{% endblock %}
+
